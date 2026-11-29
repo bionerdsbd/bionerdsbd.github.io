@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIO NERDS — নতুন ঠিকানায় যাচ্ছে…</title>
+<link rel="canonical" href="https://bionerds.info.bd/">
+<meta name="robots" content="noindex">
+<noscript><meta http-equiv="refresh" content="0;url=https://bionerds.info.bd/"></noscript>
+<style>body{font-family:system-ui,sans-serif;background:#0b3d2e;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0}a{color:#f2b632}</style>
+</head><body>
+<div><h2>BIO NERDS এখন নতুন ঠিকানায় 🎉</h2><p><a id="go" href="https://bionerds.info.bd/">bionerds.info.bd</a></p><p>নিজে থেকে না গেলে উপরের লিংকে চাপো</p></div>
+<script>
+(function(){
+  var NEW = "https://bionerds.info.bd";
+  var path = location.pathname.replace(/^\/+/, "/"), hash = location.hash || "";
+  var url = NEW + (path === "/index.html" ? "/" : path) + location.search;
+  // লগইন ও ফোনে জমা ডাটা (bn_ দিয়ে শুরু) নতুন ঠিকানায় নিয়ে যাওয়া — ক্যাশ বাদে
+  var data = {};
+  try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^bn_/.test(k) && k!=="bn_stu_cache") data[k]=localStorage.getItem(k); } }catch(e){}
+  var mig = Object.keys(data).length ? encodeURIComponent(JSON.stringify(data)) : "";
+  if(mig && mig.length < 60000) url += "#mig=" + mig + (hash ? "&go=" + encodeURIComponent(hash) : "");
+  else url += hash;
+  document.getElementById("go").href = NEW + "/" + hash;
+  // পুরনো service worker সরানো, যাতে পুরনো পেজ আর না দেখায়
+  try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }); }catch(e){}
+  try{ if(window.caches) caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }); }catch(e){}
+  setTimeout(function(){ location.replace(url); }, 150);
+})();
+</script>
+</body></html>
