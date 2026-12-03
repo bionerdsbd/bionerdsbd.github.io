@@ -1941,9 +1941,9 @@ let EX_ADM = [];
 AXP.off = () => exPaint();
 function exPaint(){
   const box = $("#eList"); if(!box) return;
-  box.innerHTML = EX_ADM.length ? axNav("off", EX_ADM, exCard) : '<div class="card muted">এখনো কোনো পরীক্ষা নেই।</div>';
+  box.innerHTML = EX_ADM.length ? axNav("off", EX_ADM, offExCard) : '<div class="card muted">এখনো কোনো পরীক্ষা নেই।</div>';
 }
-function exCard(e){
+function offExCard(e){
   return `<div class="card">
       <div class="row between"><div><b>${esc(e.title)}</b><div class="muted">${esc(e.subject)} ${e.subject?"•":""} ${fmtDate(e.exam_date)} ${e.batch?"• "+esc(e.batch):""}</div></div></div>
       ${exChLine(e)}
@@ -4570,9 +4570,9 @@ async function cqAdm(){
 AXP.cq = () => cqPaintList();
 function cqPaintList(){
   const box = $("#cqList"); if(!box) return;
-  box.innerHTML = CQ_LIST.length ? axNav("cq", CQ_LIST, cqCard) : '<div class="card muted">এখনো কোনো লিখিত পরীক্ষা নেই। উপরের বাটন চেপে প্রথমটা বানাও।</div>';
+  box.innerHTML = CQ_LIST.length ? axNav("cq", CQ_LIST, cqAdmCard) : '<div class="card muted">এখনো কোনো লিখিত পরীক্ষা নেই। উপরের বাটন চেপে প্রথমটা বানাও।</div>';
 }
-function cqCard(e){ const todo = e.submitted - e.checked - e.approved;
+function cqAdmCard(e){ const todo = e.submitted - e.checked - e.approved;
       return `<div class="card">
       <div class="row" style="gap:6px;flex-wrap:wrap">${OE_ST[e.status]}${admAudChip(e,"cq")}<span class="chip org">✍️ লিখিত</span></div>
       <b style="display:block;font-size:17px;margin-top:6px">${esc(e.title)}</b><div class="muted">${esc(e.subject||"")}</div>
